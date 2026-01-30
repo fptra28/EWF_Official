@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useTranslation } from 'next-i18next';
 import dynamic from 'next/dynamic';
 
@@ -15,18 +14,6 @@ interface ApplyModalProps {
 
 const ApplyModal: React.FC<ApplyModalProps> = ({ isOpen, onClose, position, location }) => {
   const { t } = useTranslation('common');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleSubmit = async (formData: any, cvFile: File | null) => {
-    setIsSubmitting(true);
-    
-    // Simulasi pengiriman form
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    console.log('Form submitted:', { ...formData, cvFile });
-    setIsSubmitting(false);
-    onClose();
-  };
 
   if (!isOpen) return null;
 
@@ -58,8 +45,6 @@ const ApplyModal: React.FC<ApplyModalProps> = ({ isOpen, onClose, position, loca
                   position={position}
                   location={location}
                   onClose={onClose}
-                  onSubmit={handleSubmit}
-                  isSubmitting={isSubmitting}
                 />
               </div>
             </div>
