@@ -356,13 +356,7 @@
     "onlineRequirements": "Untuk melakukan transaksi secara online, harus terpenuhi antara lain:",
     "requirements": [
       "Tersedia Jaringan Internet",
-      {
-        "text": "Akses ke",
-        "link": {
-          "url": "http://etrade.ew-futures.com/login.php",
-          "text": "http://etrade.ew-futures.com/login.php"
-        }
-      },
+      "Akses ke platform trading online (informasi akses diberikan oleh PT Equityworld Futures)",
       "Nasabah sudah mempunyai User ID dan Password dari PT. Equityworld Futures (Password dapat diganti oleh nasabah)"
     ],
     "note": "Catatan: Untuk setiap transaksi, nasabah hanya dapat membeli atau menjual maksimum 50 lot.",

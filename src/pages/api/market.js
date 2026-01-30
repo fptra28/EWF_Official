@@ -36,7 +36,7 @@ export default async function handler(req, res) {
   try {
     // Coba ambil data dari API eksternal
     const response = await fetch(
-      "https://endpoapi-production-3202.up.railway.app/api/quotes",
+      "https://endpoapi-production-3202.up.railway.app/api/live-quotes",
       {
         headers: {
           'Accept': 'application/json',
@@ -48,34 +48,34 @@ export default async function handler(req, res) {
         signal: AbortSignal.timeout(3000)
       }
     );
-    
+
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
-    
+
     const result = await response.json();
-    
+
     if (result.status !== 'success' || !Array.isArray(result.data)) {
       console.error('Invalid API response format, using sample data');
       return res.status(200).json(sampleData);
     }
-    
+
     // Proses data
     const validItems = result.data.map(item => ({
       symbol: String(item.symbol || ''),
       last: Number(item.last) || 0,
-        high: Number(item.high) || 0,
-        low: Number(item.low) || 0,
-        open: Number(item.open) || 0,
-        time: item.time || new Date().toISOString(),
-        prevClose: Number(item.prevClose) || 0,
-        valueChange: Number(item.valueChange) || 0,
-        percentChange: Number(item.percentChange) || 0,
-        Volume: Number(item.Volume) || 0,
-        bid: Number(item.bid) || 0,
-        ask: Number(item.ask) || 0
-      }));
-    
+      high: Number(item.high) || 0,
+      low: Number(item.low) || 0,
+      open: Number(item.open) || 0,
+      time: item.time || new Date().toISOString(),
+      prevClose: Number(item.prevClose) || 0,
+      valueChange: Number(item.valueChange) || 0,
+      percentChange: Number(item.percentChange) || 0,
+      Volume: Number(item.Volume) || 0,
+      bid: Number(item.bid) || 0,
+      ask: Number(item.ask) || 0
+    }));
+
     // Pastikan ada data yang valid
     if (validItems.length > 0) {
       return res.status(200).json(validItems);

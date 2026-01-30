@@ -308,13 +308,7 @@
     "onlineRequirements": "To conduct online transactions, the following requirements must be met:",
     "requirements": [
       "Internet Connection Available",
-      {
-        "text": "Access to",
-        "link": {
-          "url": "http://etrade.ew-futures.com/login.php",
-          "text": "http://etrade.ew-futures.com/login.php"
-        }
-      },
+      "Access to the online trading platform (access details are provided by PT Equityworld Futures)",
       "Client already has a User ID and Password from PT. Equityworld Futures (Password can be changed by the client)"
     ],
     "note": "Note: For each transaction, clients can only buy or sell a maximum of 50 lots.",
