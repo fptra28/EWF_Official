@@ -180,7 +180,6 @@ const baseMenuItems: NavItem[] = [
       },
     ],
   },
-  { key: "about_careers", label: "Karier", href: "/karier" },
   { key: "about_contact", label: "kontak", href: "/hubungi-kami" },
 ];
 

@@ -5,6 +5,12 @@ const HIDDEN_SYMBOLS = new Set(['XAG10_BBJ', 'XAGF_BBJ']);
 
 export default async function handler(req, res) {
   try {
+    const now = Date.now();
+
+    if (now - lastFetchedAt < MIN_REFRESH_MS && lastGoodData.length > 0) {
+      return res.status(200).json(lastGoodData);
+    }
+
     // Coba ambil data dari API eksternal
     const response = await fetch(
       "https://endpoapi-production-3202.up.railway.app/api/live-quotes",
@@ -46,6 +52,10 @@ export default async function handler(req, res) {
       ask: Number(item.ask) || 0
     }));
 
+    const filteredItems = validItems.filter(
+      item => item.symbol && !HIDDEN_SYMBOLS.has(item.symbol)
+    );
+
     // Pastikan ada data yang valid
     if (filteredItems.length > 0) {
       lastGoodData = filteredItems;
@@ -56,6 +66,9 @@ export default async function handler(req, res) {
     throw new Error('Data quotes kosong');
   } catch (error) {
     console.error('Error in market API route:', error.message);
+    if (lastGoodData.length > 0) {
+      return res.status(200).json(lastGoodData);
+    }
     return res.status(502).json({ message: 'Gagal mengambil live quotes' });
   }
 }
