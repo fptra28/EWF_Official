@@ -1,8 +1,8 @@
 // Home
 
 import { useState, useEffect } from "react";
-import { GetStaticProps } from 'next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { GetStaticProps } from "next";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import PageTemplate from "@/components/templates/PageTemplate";
 import CarouselWithContent from "@/components/organisms/CarouselWithContent";
 import ProdukContainer from "@/components/organisms/ProdukContainer";
@@ -17,21 +17,20 @@ import WakilPialangSection from "@/components/organisms/WakilPialangSection";
 export const getStaticProps: GetStaticProps = async ({ locale }) => {
   return {
     props: {
-      ...(await serverSideTranslations(locale || 'id', [
-        'common', 
-        'pengumuman', 
-        'market',
-        'berita',
-        'produk',
-        'aboutus',
-        'welcome',
-        'footer',
-        'wakil_pialang'
+      ...(await serverSideTranslations(locale || "id", [
+        "common",
+        "pengumuman",
+        "market",
+        "berita",
+        "produk",
+        "aboutus",
+        "welcome",
+        "footer",
+        "wakil_pialang",
       ])),
     },
   };
 };
-
 
 export default function HomePage() {
   const [showModal, setShowModal] = useState(false);
@@ -45,11 +44,10 @@ export default function HomePage() {
 
   return (
     <PageTemplate>
-      <div className="fixed top-4 right-4 z-50">
-      </div>
-      
+      <div className="fixed top-4 right-4 z-50"></div>
+
       {/* Welcome Modal */}
-      <WelcomeModal isOpen={showModal} onClose={handleCloseModal} />
+      {/* <WelcomeModal isOpen={showModal} onClose={handleCloseModal} /> */}
 
       {/* Carousel */}
       <CarouselWithContent />

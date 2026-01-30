@@ -348,15 +348,9 @@
     "description2": "For online transactions, clients will receive an official User ID and Password from PT Equityworld Futures as their primary access credentials to the trading platform.",
     "onlineRequirements": "To be able to trade online, please ensure the following requirements are met:",
     "requirements": [
-      "Have an active and stable internet connection.",
-      {
-        "text": "Access the official trading platform via:",
-        "link": {
-          "url": "http://etrade.ew-futures.com/login.php",
-          "text": "http://etrade.ew-futures.com/login.php"
-        }
-      },
-      "A valid online trading User ID and Password have been issued by PT Equityworld Futures (the Password can be changed by the client for security purposes)."
+      "Internet Connection Available",
+      "Access to the online trading platform (access details are provided by PT Equityworld Futures)",
+      "Client already has a User ID and Password from PT. Equityworld Futures (Password can be changed by the client)"
     ],
     "note": "Note: For each transaction, clients can only buy or sell a maximum of 50 lots.",
     "attention": {

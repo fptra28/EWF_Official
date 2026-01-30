@@ -5,42 +5,31 @@ const HIDDEN_SYMBOLS = new Set(['XAG10_BBJ', 'XAGF_BBJ']);
 
 export default async function handler(req, res) {
   try {
-    const LIVE_QUOTES_URL = "https://endpoapi-production-3202.up.railway.app/api/live-quotes";
-    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    // Coba ambil data dari API eksternal
+    const response = await fetch(
+      "https://endpoapi-production-3202.up.railway.app/api/live-quotes",
+      {
+        headers: {
+          'Accept': 'application/json',
+          'Cache-Control': 'no-cache',
+          'Pragma': 'no-cache',
+          'Expires': '0'
+        },
+        // Timeout setelah 3 detik
+        signal: AbortSignal.timeout(3000)
+      }
+    );
 
-    const now = Date.now();
-    if (lastGoodData.length > 0 && now - lastFetchedAt < MIN_REFRESH_MS) {
-      return res.status(200).json(lastGoodData);
-    }
-
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort('timeout'), 5000);
-
-    // Coba ambil data dari API live quotes
-    const response = await fetch(LIVE_QUOTES_URL, {
-      headers: {
-        'Accept': 'application/json',
-        'Cache-Control': 'no-cache',
-        'Pragma': 'no-cache',
-        'Expires': '0',
-        'User-Agent': 'EWF-Official/1.0'
-      },
-      cache: 'no-store',
-      signal: controller.signal
-    });
-
-    clearTimeout(timeoutId);
-    
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
-    
+
     const result = await response.json();
-    
+
     if (result.status !== 'success' || !Array.isArray(result.data)) {
       throw new Error('Invalid API response format');
     }
-    
+
     // Proses data
     const validItems = result.data.map(item => ({
       symbol: String(item.symbol || ''),
@@ -48,7 +37,7 @@ export default async function handler(req, res) {
       high: Number(item.high) || 0,
       low: Number(item.low) || 0,
       open: Number(item.open) || 0,
-      time: item.serverDateTime || item.serverTime || new Date().toISOString(),
+      time: item.time || new Date().toISOString(),
       prevClose: Number(item.prevClose) || 0,
       valueChange: Number(item.valueChange) || 0,
       percentChange: Number(item.percentChange) || 0,
@@ -57,9 +46,6 @@ export default async function handler(req, res) {
       ask: Number(item.ask) || 0
     }));
 
-    // Sembunyikan simbol tertentu
-    const filteredItems = validItems.filter(item => !HIDDEN_SYMBOLS.has(item.symbol));
-    
     // Pastikan ada data yang valid
     if (filteredItems.length > 0) {
       lastGoodData = filteredItems;
